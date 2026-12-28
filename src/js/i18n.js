@@ -12,6 +12,9 @@
     "nav.servicios": "Servicios",
     "nav.planes": "Planes",
     "nav.contacto": "Contacto",
+    "nav.formal": "Modo formal",
+    "formal.loading": "Cargando modo formal...",
+    "formal.sub": "Redirigiendo a ivandev23.github.io/Portafolio",
     "hero.eyebrow": "Desarrollador Full Stack",
     "hero.role": "Soluciones web sólidas, de la idea al despliegue.",
     "hero.sub":
@@ -212,6 +215,9 @@
     "nav.servicios": "Services",
     "nav.planes": "Plans",
     "nav.contacto": "Contact",
+    "nav.formal": "Formal mode",
+    "formal.loading": "Loading formal mode...",
+    "formal.sub": "Redirecting to ivandev23.github.io/Portafolio",
     "hero.eyebrow": "Full Stack Developer",
     "hero.role": "Solid web solutions, from idea to deployment.",
     "hero.sub":

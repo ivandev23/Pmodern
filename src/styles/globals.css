@@ -157,6 +157,42 @@ a {
   background: var(--surface-2);
 }
 
+.formal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s, transform 0.15s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.formal-btn:hover {
+  border-color: var(--steel);
+  transform: translateY(-1px);
+}
+[data-theme="dark"] .formal-btn:hover {
+  background: var(--surface-2);
+}
+.formal-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .fs-toggle {
   width: 40px;
   height: 40px;
@@ -1764,12 +1800,32 @@ footer {
   }
 }
 
+@media (max-width: 1060px) {
+  .nav-right {
+    gap: 10px;
+  }
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+}
+
 @media (max-width: 768px) {
   .nav-links {
     display: none;
   }
+  .nav-right {
+    gap: 8px;
+  }
   .nav-right .fs-toggle {
     display: none;
+  }
+  .formal-btn {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 0.76rem;
   }
   .nav-cta {
     display: none;
@@ -2379,6 +2435,146 @@ body.modal-open {
     padding: 5px 10px;
     font-size: 0.72rem;
   }
+}
+
+@media (max-width: 460px) {
+  .logo {
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+  .nav-right {
+    gap: 6px;
+  }
+  .formal-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 0.72rem;
+  }
+  .formal-btn svg {
+    display: none;
+  }
+  .lang-toggle {
+    min-width: 38px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+  .theme-toggle,
+  .hamburger {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ── PANTALLA DE CARGA MODO FORMAL ── */
+.formal-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(243, 246, 252, 0.88);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+[data-theme="dark"] .formal-loader {
+  background: rgba(5, 10, 22, 0.9);
+}
+.formal-loader.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.formal-loader-card {
+  width: min(380px, 100%);
+  padding: 36px 28px 32px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 28px 70px rgba(15, 32, 57, 0.18);
+  text-align: center;
+  transform: scale(0.95) translateY(8px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-theme="dark"] .formal-loader-card {
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+}
+.formal-loader.is-open .formal-loader-card {
+  transform: scale(1) translateY(0);
+}
+.formal-loader-orb {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+}
+.formal-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--steel);
+  border-right-color: var(--steel);
+  animation: spinLoader 0.85s linear infinite;
+}
+.formal-loader-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--navy-800);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+[data-theme="dark"] .formal-loader-mark {
+  background: var(--steel);
+}
+.formal-loader-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.formal-loader-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.formal-loader-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--slate-100);
+  overflow: hidden;
+}
+.formal-loader-bar span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--steel);
+  animation: formalProgress 1.15s ease-in-out infinite;
+}
+@keyframes formalProgress {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

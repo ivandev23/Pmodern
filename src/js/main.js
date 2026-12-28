@@ -604,3 +604,37 @@ document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observ
     }
   });
 })();
+
+// ── MODO FORMAL: PANTALLA DE CARGA Y REDIRECCIÓN ──
+(() => {
+  const FORMAL_URL = "https://ivandev23.github.io/Portafolio/";
+  const triggers = document.querySelectorAll("[data-formal-trigger]");
+  const loader = document.getElementById("formalLoader");
+  if (!triggers.length || !loader) return;
+
+  let redirecting = false;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function resetLoader() {
+    redirecting = false;
+    loader.classList.remove("is-open");
+    loader.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (redirecting) return;
+      redirecting = true;
+      if (typeof closeMenu === "function") closeMenu();
+      loader.classList.add("is-open");
+      loader.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      setTimeout(() => {
+        window.location.assign(FORMAL_URL);
+      }, reduced ? 80 : 420);
+    });
+  });
+
+  window.addEventListener("pageshow", resetLoader);
+})();
