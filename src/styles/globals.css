@@ -1135,6 +1135,7 @@ nav.nav-visible {
 .stack-items .stack-icon:nth-child(6) { transition-delay: 0.32s; }
 .stack-items .stack-icon:nth-child(7) { transition-delay: 0.38s; }
 .stack-items .stack-icon:nth-child(8) { transition-delay: 0.44s; }
+.stack-items .stack-icon:nth-child(9) { transition-delay: 0.5s; }
 .stack-items.entered .stack-icon {
   opacity: 1;
   translate: 0 0;
