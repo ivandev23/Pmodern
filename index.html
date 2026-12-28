@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ivan Mejía (ivandev23) — Desarrollo Web Full Stack</title>
+    <meta name="description" content="Portafolio de Iván Mejía (ivandev23), desarrollador Full Stack .NET, ASP.NET, JavaScript, TypeScript, React, Next.js, Python, PHP y Docker. Aplicaciones web, APIs y despliegue con Docker." />
+    <link rel="canonical" href="https://ivandev23.github.io/Portafolio/" />
+    <meta property="og:title" content="Iván Mejía (ivandev23) — Desarrollo Web" />
+    <meta property="og:description" content="Portafolio de Iván Mejía (ivandev23): proyectos Full Stack con .NET, ASP.NET, JavaScript, TypeScript, React, Next.js, Python y Docker." />
+    <meta property="og:type" content="website" />
+    <meta name="google-site-verification" content="IDl9O9D_Kvplu0D8pVFJT3Q8YUPTfq0g8YWRPetGvc0" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Iván Mejía",
+      "alternateName": "ivandev23",
+      "url": "https://ivandev23.github.io/Portafolio/",
+      "sameAs": [
+        "https://github.com/ivandev23"
+      ]
+    }
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="stylesheet" href="./src/styles/globals.css?v=12" />
+    <link rel="stylesheet" href="./src/styles/stockpro.css?v=1" />
+    <link rel="stylesheet" href="./src/styles/vibrant.css?v=6" />
+    <script>
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <nav id="mainNav">
+      <div class="nav-inner">
+        <a href="#inicio" class="logo">
+          <span class="logo-mark">π</span>
+          Ivan Mejía
+        </a>
+        <div class="nav-right">
+          <ul class="nav-links">
+            <li><a href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
+            <li><a href="#sobre-mi" data-i18n="nav.sobre">Sobre mí</a></li>
+            <li><a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
+            <li><a href="#servicios" data-i18n="nav.servicios">Servicios</a></li>
+            <li><a href="#planes" data-i18n="nav.planes">Planes</a></li>
+            <li><a href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+          </ul>
+          <button class="lang-toggle" data-lang-toggle aria-label="Cambiar idioma">EN</button>
+          <button class="fs-toggle" data-fs-toggle data-i18n-attr="aria-label:ui.fsEnter" aria-label="Pantalla completa">
+            <svg class="icon-expand" viewBox="0 0 24 24">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <svg class="icon-compress" viewBox="0 0 24 24">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3" />
+            </svg>
+          </button>
+          <button class="theme-toggle" id="themeToggle" data-i18n-attr="aria-label:ui.theme" aria-label="Cambiar tema">
+            <svg class="icon-moon" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <button class="hamburger" id="hamburger" data-i18n-attr="aria-label:ui.menu" aria-label="Abrir menú">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#inicio" data-i18n="nav.inicio" onclick="closeMenu()">Inicio</a>
+      <a href="#sobre-mi" data-i18n="nav.sobre" onclick="closeMenu()">Sobre mí</a>
+      <a href="#proyectos" data-i18n="nav.proyectos" onclick="closeMenu()">Proyectos</a>
+      <a href="#servicios" data-i18n="nav.servicios" onclick="closeMenu()">Servicios</a>
+      <a href="#planes" data-i18n="nav.planes" onclick="closeMenu()">Planes</a>
+      <a href="#contacto" data-i18n="nav.contacto" onclick="closeMenu()">Contacto</a>
+      <a href="#contacto" class="btn btn-primary" data-i18n="hero.cta1" onclick="closeMenu()">Contáctame</a>
+      <button class="fs-toggle fs-toggle--menu" data-fs-toggle data-i18n-attr="aria-label:ui.fsEnter" aria-label="Pantalla completa">
+        <svg class="icon-expand" viewBox="0 0 24 24">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <svg class="icon-compress" viewBox="0 0 24 24">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3" />
+        </svg>
+      </button>
+    </div>
+
+    <section class="hero" id="inicio">
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+      </div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-spot" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy fade-in">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Desarrollador Full Stack</p>
+          <h1 class="hero-title">
+            <span class="hero-line"><span>Ivan David</span></span>
+            <span class="hero-line grad"><span>Mejía Méndez</span></span>
+          </h1>
+          <p class="hero-handle">ivandev23</p>
+          <p class="role" data-i18n="hero.role">Soluciones web sólidas, de la idea al despliegue.</p>
+          <p class="hero-rotator">
+            <span data-i18n="hero.buildWith">Construyo con</span>
+            <span class="rotator-word">C# / .NET</span><span class="rotator-caret" aria-hidden="true"></span>
+          </p>
+          <p class="sub" data-i18n="hero.sub">
+            Desarrollo software con código limpio, infraestructura sólida e impacto real.
+          </p>
+          <div class="hero-btns">
+            <a href="#contacto" class="btn btn-primary"><span data-i18n="hero.cta1">Contáctame</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+            </a>
+            <a href="#proyectos" class="btn btn-outline" data-i18n="hero.cta2">Ver proyectos</a>
+          </div>
+        </div>
+
+        <div class="hero-photo fade-in" style="transition-delay: 0.12s">
+          <div class="hero-orbit">
+            <div class="hero-ring-2" aria-hidden="true"></div>
+            <div class="hero-ring" aria-hidden="true"></div>
+            <div class="hero-photo-frame">
+              <img src="./public/img/nuz.png" alt="Ivan David Mejía Méndez" />
+            </div>
+            <span class="hero-chip c1" aria-hidden="true"><img src="https://skillicons.dev/icons?i=cs" alt="" />C# / .NET</span>
+            <span class="hero-chip c2" aria-hidden="true"><img src="https://skillicons.dev/icons?i=react" alt="" />React</span>
+            <span class="hero-chip c3" aria-hidden="true"><img src="https://skillicons.dev/icons?i=docker" alt="" />Docker</span>
+            <span class="hero-chip c4" aria-hidden="true"><img src="https://skillicons.dev/icons?i=nodejs" alt="" />Node.js</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#sobre-mi" class="scroll-cue" data-i18n-attr="aria-label:hero.scroll" aria-label="Bajar a Sobre mí"><span></span></a>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text fade-in">
+            <div class="section-head">
+              <p class="eyebrow" data-i18n="about.eyebrow">Sobre mí</p>
+              <h2 class="section-title" data-i18n="about.title">Experiencia con foco en calidad</h2>
+            </div>
+            <p data-i18n="about.p1">
+              Soy desarrollador de software con experiencia construyendo
+              aplicaciones web completas. Trabajo con una base sólida de
+              .NET con C#, entre otros lenguajes backend (Node.js, Next.js), y aplico buenas prácticas en cada
+              etapa: diseño, desarrollo, pruebas y despliegue.
+            </p>
+            <p data-i18n="about.p2">
+              Me centro en entregar productos mantenibles y listos para
+              producción, con pruebas automatizadas, contenedores Docker y
+              despliegues en la nube que se pueden reproducir y escalar.
+            </p>
+            <ul class="about-list">
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <span data-i18n="about.l1">Aplicaciones web full stack con .NET, React y Node.js</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <span data-i18n="about.l2">APIs REST y bases de datos SQL y NoSQL</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <span data-i18n="about.l3">Pruebas automatizadas y CI/CD con Docker</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+                <span data-i18n="about.l4">Despliegue en Azure, VPS y entornos cloud</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="profile-card fade-in" style="transition-delay: 0.1s">
+            <h4 data-i18n="about.profile">Perfil profesional</h4>
+            <div class="profile-row">
+              <span data-i18n="about.focus">Enfoque</span>
+              <strong data-i18n="about.focusVal">Web Full Stack</strong>
+            </div>
+            <div class="profile-row">
+              <span data-i18n="about.mainstack">Stack principal</span>
+              <strong> C# / ASP.NET · Node.js · Next.js · Python</strong>
+            </div>
+            <div class="profile-row">
+              <span data-i18n="about.email">Email</span>
+              <a href="mailto:ivandavidmejiamendez@gmail.com" class="profile-email-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span data-i18n="contact.write">Escríbeme</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat fade-in">
+            <strong data-count="2" data-suffix="+">2+</strong>
+            <span data-i18n="stats.s1">Años de experiencia</span>
+          </div>
+          <div class="stat fade-in" style="transition-delay: 0.08s">
+            <strong data-count="15" data-suffix="+">15+</strong>
+            <span data-i18n="stats.s2">Proyectos entregados</span>
+          </div>
+          <div class="stat fade-in" style="transition-delay: 0.16s">
+            <strong data-count="12" data-suffix="+">12+</strong>
+            <span data-i18n="stats.s3">Tecnologías en producción</span>
+          </div>
+          <div class="stat fade-in" style="transition-delay: 0.24s">
+            <strong data-count="22" data-suffix="+">22+</strong>
+            <span data-i18n="stats.s4">Tecnologías dominadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" class="section-alt">
+      <div class="container">
+        <div class="section-head fade-in">
+          <p class="eyebrow" data-i18n="tech.eyebrow">Tech Stack</p>
+          <h2 class="section-title" data-i18n="tech.title">Mi caja de herramientas</h2>
+          <p class="section-sub" data-i18n="tech.sub">
+            Tecnologías que uso para construir soluciones reales y listas para producción.
+          </p>
+        </div>
+
+        <div class="stack-group fade-in">
+          <h3 class="stack-label" data-i18n="tech.l1">Core</h3>
+          <div class="stack-items">
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=cs"  data-tk="cs" alt="C#" loading="lazy" data-name="C#" data-info="Lenguaje orientado a objetos de Microsoft, base del ecosistema .NET." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=dotnet"  data-tk="dotnet" alt=".NET" loading="lazy" data-name=".NET" data-info="Plataforma de Microsoft para construir aplicaciones web, APIs y servicios escalables." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=python"  data-tk="python" alt="Python" loading="lazy" data-name="Python" data-info="Backend, automatización, scripts y análisis de datos." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=nodejs"  data-tk="nodejs" alt="Node.js" loading="lazy" data-name="Node.js" data-info="JavaScript en el servidor: APIs rápidas y aplicaciones en tiempo real." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=react"  data-tk="react" alt="React" loading="lazy" data-name="React" data-info="Interfaces de usuario componentizadas e interactivas." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=nextjs"  data-tk="nextjs" alt="Next.js" loading="lazy" data-name="Next.js" data-info="Framework full-stack sobre React con SSR y optimización integrada." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=ts"  data-tk="ts" alt="TypeScript" loading="lazy" data-name="TypeScript" data-info="JavaScript con tipado estático, detecta errores en tiempo de compilación." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=js"  data-tk="js" alt="JavaScript" loading="lazy" data-name="JavaScript" data-info="El lenguaje de la web: interactividad y lógica del lado del cliente." />
+          </div>
+        </div>
+
+        <div class="stack-group fade-in">
+          <h3 class="stack-label" data-i18n="tech.l2">DevOps y bases de datos</h3>
+          <div class="stack-items">
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=azure"  data-tk="azure" alt="Azure" loading="lazy" data-name="Azure" data-info="Cloud de Microsoft: hosting, bases de datos gestionadas y despliegue." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=docker"  data-tk="docker" alt="Docker" loading="lazy" data-name="Docker" data-info="Contenedores para desplegar igual en cualquier entorno." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=ubuntu"  data-tk="ubuntu" alt="Ubuntu" loading="lazy" data-name="Ubuntu" data-info="Distribución Linux para servidores y entornos de desarrollo." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=linux"  data-tk="linux" alt="Linux" loading="lazy" data-name="Linux" data-info="Sistema operativo estándar en producción." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=git"  data-tk="git" alt="Git" loading="lazy" data-name="Git" data-info="Control de versiones distribuido." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=github"  data-tk="github" alt="GitHub" loading="lazy" data-name="GitHub" data-info="Repositorios, colaboración y automatización con Actions." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=postgres"  data-tk="postgres" alt="PostgreSQL" loading="lazy" data-name="PostgreSQL" data-info="Base de datos relacional avanzada y de código abierto." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=mysql"  data-tk="mysql" alt="MySQL" loading="lazy" data-name="MySQL" data-info="Base de datos relacional popular para aplicaciones web." />
+          </div>
+        </div>
+
+        <div class="stack-group fade-in">
+          <h3 class="stack-label" data-i18n="tech.l3">Frontend y otros</h3>
+          <div class="stack-items">
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=html"  data-tk="html" alt="HTML" loading="lazy" data-name="HTML" data-info="Estructura y contenido de las páginas web." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=css"  data-tk="css" alt="CSS" loading="lazy" data-name="CSS" data-info="Estilo, color y diseño responsivo." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=tailwind"  data-tk="tailwind" alt="Tailwind CSS" loading="lazy" data-name="Tailwind CSS" data-info="Framework de utilidades CSS para diseñar rápido." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=bootstrap"  data-tk="bootstrap" alt="Bootstrap" loading="lazy" data-name="Bootstrap" data-info="Framework CSS con componentes y grid responsivo." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=mongodb"  data-tk="mongodb" alt="MongoDB" loading="lazy" data-name="MongoDB" data-info="Base de datos NoSQL orientada a documentos." />
+            <img class="stack-icon" src="https://skillicons.dev/icons?i=sqlite"  data-tk="sqlite" alt="SQLite" loading="lazy" data-name="SQLite" data-info="Base de datos relacional ligera embebida." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="container">
+        <div class="section-head fade-in">
+          <p class="eyebrow" data-i18n="projects.eyebrow">Proyectos</p>
+          <h2 class="section-title" data-i18n="projects.title">Trabajo reciente</h2>
+          <p class="section-sub" data-i18n="projects.sub">
+            Una selección de proyectos: interfaces limpias, código mantenible y resultados reales.
+          </p>
+        </div>
+
+        <div class="project-filters fade-in" role="group" data-i18n-attr="aria-label:filter.aria" aria-label="Filtrar proyectos">
+          <button type="button" class="pf-btn active" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">Todos</span><em></em></button>
+          <button type="button" class="pf-btn" data-filter="js" aria-pressed="false"><span>JavaScript / TypeScript</span><em></em></button>
+          <button type="button" class="pf-btn" data-filter="dotnet" aria-pressed="false"><span>C# / .NET</span><em></em></button>
+          <button type="button" class="pf-btn" data-filter="python" aria-pressed="false"><span>Python</span><em></em></button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card fade-in" data-cats="js">
+            <div class="card-thumb">
+              <img src="./public/img/stockpro.png" alt="StockPro: panel de inventario" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag tag-brand"><img src="./public/img/iconoDeRiwi.png" alt="Riwi" /></span>
+                <span class="tag tag-new" data-i18n="tag.new">Nuevo</span>
+                <span class="tag">SPA</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title" data-i18n="p6.title">StockPro · Inventario</h3>
+              <p class="card-desc" data-i18n="p6.desc">
+                Gestión de inventario en JavaScript puro, 100 % en el navegador: autenticación local con SHA-256, importación desde Excel/CSV con vista previa, operaciones masivas, perfil de usuario, historial y modo claro/oscuro.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Vite</span>
+                <span class="tech-badge">LocalStorage</span>
+                <span class="tech-badge">XLSX / CSV</span>
+                <span class="tech-badge">SVG</span>
+              </div>
+              <div class="card-links">
+                <a href="https://inventario-project-chi.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">
+                  <span data-i18n="view">Ver proyecto</span>
+                  <svg viewBox="0 0 24 24">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+                <a href="#stockpro" class="card-link-alt" data-i18n="view.demos">Ver demos</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="js python">
+            <div class="card-thumb">
+              <img src="./public/img/racconsurvay.png" alt="Raccoon Survey" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag" data-i18n="tag.combarranquilla">Proyecto final Combarranquilla</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">Raccoon Survey</h3>
+              <p class="card-desc" data-i18n="raccoon.desc">
+                Encuesta interactiva con integración de API y análisis de datos.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">TailwindCSS</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">MySQL</span>
+              </div>
+              <a href="https://github.com/Javi-CD/raccoon-survey" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="js">
+            <div class="card-thumb">
+              <img src="./public/img/Nekoreadme.png" alt="Neko Readme" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag" data-i18n="tag.personal">Proyecto personal</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">Neko Readme</h3>
+              <p class="card-desc" data-i18n="neko.desc">
+                Neko-readme es un generador de documentación rápido y completamente del lado del cliente que convierte cualquier código fuente en un archivo README profesional. Se ejecuta al 100% en el navegador: tu código nunca sale de tu máquina. </p>
+              <div class="card-techs">
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">React</span>
+              </div>
+              <a href="https://neko-readme.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="dotnet">
+            <div class="card-thumb">
+              <img src="./public/img/proyectoActual.png" alt="FirmezaERP" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag tag-brand"><img src="./public/img/iconoDeRiwi.png" alt="Riwi" /></span>
+                <span class="tag" data-i18n="tag.enterprise">Proyecto empresarial</span>
+                <span class="tag steel">ERP</span>
+              </div>
+              <h3 class="card-title">FirmezaERP</h3>
+              <p class="card-desc" data-i18n="firmeza.desc">
+                Plataforma integral para materiales de construcción y suministros de ferretería que centraliza el control de inventario, facturación con cálculo automático de impuestos (IVA) y escaparate comercial para clientes con trazabilidad completa.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">C#</span>
+                <span class="tech-badge">.NET</span>
+                <span class="tech-badge">ASP.NET Core</span>
+                <span class="tech-badge">PostgreSQL</span>
+                <span class="tech-badge">xUnit</span>
+                <span class="tech-badge">Docker</span>
+              </div>
+              <a href="https://firmeza-client.onrender.com" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="js">
+            <div class="card-thumb">
+              <img src="./public/img/NuzthemesNew.png" alt="NuzThemes" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag" data-i18n="tag.personal">Proyecto personal</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">NuzThemes</h3>
+              <p class="card-desc" data-i18n="nuzthemes.desc">
+                Reproductor web de música slowed + reverb (phonk, sincore, clásicos y temas de anime) estilo streaming, hecho con Angular 22 SSR, hidratación, zoneless y Tailwind CSS 4.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">Angular</span>
+              </div>
+              <a href="https://nuz-themes.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="dotnet">
+            <div class="card-thumb">
+              <img src="./public/img/MonitorPC.png" alt="Monitor PC" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag tag-brand"><img src="./public/img/iconoDeRiwi.png" alt="Riwi" /></span>
+                <span class="tag" data-i18n="tag.personal">Proyecto personal</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">Monitor PC</h3>
+              <p class="card-desc" data-i18n="monitor.desc">
+                Monitor de sistema ligero para Linux desarrollado con C#, .NET y Avalonia UI. Métricas en tiempo real de CPU, temperatura, memoria RAM, disco y red con procesos agrupados por aplicación y empaquetado autónomo en .deb.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">C#</span>
+                <span class="tech-badge">.NET</span>
+                <span class="tech-badge">Avalonia UI</span>
+                <span class="tech-badge">Linux</span>
+              </div>
+              <a href="https://github.com/ivandev23/MonitorPC/releases" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="js dotnet">
+            <div class="card-thumb">
+              <img src="./public/img/AndWhyStudysCsharp.png" alt="AndWhyStudysCsharp" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag" data-i18n="tag.personal">Proyecto personal</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">AndWhyStudysCsharp</h3>
+              <p class="card-desc" data-i18n="andwhystudys.desc">
+                Plataforma interactiva para documentar, estudiar y consultar apuntes y conceptos de C# y .NET, con flujo secuencial de bloques de texto y código, ventanas de previsualización estilo Fluent/Windows, filtrado por temas y prioridades, y persistencia en la nube para Vercel.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">React</span>
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">C# / .NET</span>
+                <span class="tech-badge">Vercel</span>
+              </div>
+              <a href="https://and-why-studys-csharp.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="js">
+            <div class="card-thumb">
+              <img src="./public/img/BookonC.png" alt="BookonC" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag" data-i18n="tag.personal">Proyecto personal</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">BookonC</h3>
+              <p class="card-desc" data-i18n="bookonc.desc">
+                Aplicación web interactiva (React + TypeScript + Vite) que funciona como una enciclopedia de C# en español. Organiza conceptos en 16 categorías con explicaciones, ejemplos de código y su salida esperada. Incluye buscador, modo oscuro, pantalla completa y un estilo tipo IDE.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">React</span>
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">Documentacion</span>
+              </div>
+              <a href="https://bookon-c.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="python">
+            <div class="card-thumb">
+              <img src="./public/img/websecurity.webp" alt="Web Security Scanner" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag">CLI / Web</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">Web Security Scanner</h3>
+              <p class="card-desc" data-i18n="p5.desc">
+                Escaneador de seguridad web con patrón Orquestador + Pipeline e
+                interfaz dual CLI/Web.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Flask</span>
+                <span class="tech-badge">Pipeline</span>
+              </div>
+              <a href="https://themperz.vercel.app" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="js python">
+            <div class="card-thumb">
+              <img src="./public/img/medictaste.webp" alt="Medic-Taste" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag tag-brand"><img src="./public/img/iconoDeRiwi.png" alt="Riwi" /></span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">Medic-Taste</h3>
+              <p class="card-desc" data-i18n="p4.desc">
+                Planificador nutricional que genera menús semanales con recetas
+                balanceadas, backend Node y MySQL.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">MySQL</span>
+                <span class="tech-badge">Python</span>
+              </div>
+              <a href="https://medic-taste-cinw.vercel.app/#hero" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="dotnet">
+            <div class="card-thumb">
+              <img src="./public/img/ClimaSpace.png" alt="ClimaSpace" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag tag-brand"><img src="./public/img/iconoDeRiwi.png" alt="Riwi" /></span>
+              </div>
+              <h3 class="card-title">ClimaSpace</h3>
+              <p class="card-desc" data-i18n="climaspace.desc">
+                Plataforma ERP y de comercio electrónico para materiales de construcción y suministros de ferretería. Construida con arquitectura limpia en .NET 10, Angular 19, PostgreSQL y Tailwind CSS. Aplicación web moderna de clima simulado con .NET 10, arquitectura limpia e interfaz glassmorphism.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">.NET 10</span>
+                <span class="tech-badge">Angular 19</span>
+                <span class="tech-badge">PostgreSQL</span>
+                <span class="tech-badge">Tailwind CSS</span>
+              </div>
+              <a href="https://climaspace.onrender.com/viento" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+          <article class="project-card fade-in" data-cats="js">
+            <div class="card-thumb">
+              <img src="./public/img/thornhill.webp" alt="Thornhill" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag tag-brand"><img src="./public/img/iconoDeRiwi.png" alt="Riwi" /></span>
+                <span class="tag">Landing page</span>
+                <span class="tag steel" data-i18n="tag.public">Código público</span>
+              </div>
+              <h3 class="card-title">Thornhill</h3>
+              <p class="card-desc" data-i18n="p2.desc">
+                Landing page moderna orientada a conversión, rendimiento y
+                experiencia visual de alto impacto.
+              </p>
+              <div class="card-techs">
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JavaScript</span>
+              </div>
+              <a href="https://ivandev23.github.io/Thornhill-landing-page/" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span data-i18n="view">Ver proyecto</span>
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stockpro" class="sp-section">
+      <div class="container">
+        <div class="section-head fade-in">
+          <p class="eyebrow"><span data-i18n="sp.eyebrow">Proyecto destacado</span><span class="sp-new" data-i18n="tag.new">Nuevo</span></p>
+          <h2 class="section-title" data-i18n="sp.title">StockPro: inventario completo, 100 % en el navegador</h2>
+          <p class="section-sub" data-i18n="sp.sub">
+            SPA en JavaScript puro, sin frameworks ni dependencias de ejecución. Cada demostración es la aplicación real en acción.
+          </p>
+        </div>
+
+        <div class="sp-showcase fade-in">
+          <div class="sp-tabs" role="tablist" data-i18n-attr="aria-label:sp.tabsAria" aria-label="Funciones de StockPro">
+            <button type="button" class="sp-tab active" role="tab" data-demo="panel" aria-selected="true" aria-controls="spDemo">
+              <span class="sp-tab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+              <span><strong data-i18n="sp.t1">Panel general</strong><small data-i18n="sp.d1">Indicadores, valor por categoría y alertas de reposición.</small></span>
+              <span class="sp-tab-progress" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="sp-tab" role="tab" data-demo="crear" aria-selected="false" aria-controls="spDemo">
+              <span class="sp-tab-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg></span>
+              <span><strong data-i18n="sp.t2">Crear productos</strong><small data-i18n="sp.d2">Formulario validado con SKU automático y margen en vivo.</small></span>
+              <span class="sp-tab-progress" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="sp-tab" role="tab" data-demo="masivo" aria-selected="false" aria-controls="spDemo">
+              <span class="sp-tab-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+              <span><strong data-i18n="sp.t3">Operaciones masivas</strong><small data-i18n="sp.d3">Stock, precios y categorías por lotes.</small></span>
+              <span class="sp-tab-progress" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="sp-tab" role="tab" data-demo="importar" aria-selected="false" aria-controls="spDemo">
+              <span class="sp-tab-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 12 12 15 15"/><line x1="12" y1="12" x2="12" y2="18"/></svg></span>
+              <span><strong data-i18n="sp.t4">Importar desde Excel</strong><small data-i18n="sp.d4">.xlsx y .csv con detección de columnas y vista previa.</small></span>
+              <span class="sp-tab-progress" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="sp-tab" role="tab" data-demo="buscar" aria-selected="false" aria-controls="spDemo">
+              <span class="sp-tab-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <span><strong data-i18n="sp.t5">Búsqueda y filtros</strong><small data-i18n="sp.d5">Búsqueda sin tildes, filtros y orden por columna.</small></span>
+              <span class="sp-tab-progress" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="sp-tab" role="tab" data-demo="perfil" aria-selected="false" aria-controls="spDemo">
+              <span class="sp-tab-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <span><strong data-i18n="sp.t6">Perfil y seguridad</strong><small data-i18n="sp.d6">Cuentas locales, foto, preferencias y copias de seguridad.</small></span>
+              <span class="sp-tab-progress" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="sp-tab" role="tab" data-demo="tema" aria-selected="false" aria-controls="spDemo">
+              <span class="sp-tab-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></span>
+              <span><strong data-i18n="sp.t7">Modo claro y oscuro</strong><small data-i18n="sp.d7">Dos temas profesionales que recuerdan tu elección.</small></span>
+              <span class="sp-tab-progress" aria-hidden="true"><i></i></span>
+            </button>
+          </div>
+
+          <div class="sp-stage">
+            <div class="sp-window">
+              <div class="sp-demo" id="spDemo" role="tabpanel">
+                <div class="sp-placeholder"><span class="sp-spinner" aria-hidden="true"></span></div>
+              </div>
+            </div>
+            <div class="sp-stage-foot">
+              <span class="sp-hint">
+                <svg viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                <span data-i18n="sp.hint">Pasa el cursor sobre la demo para pausarla</span>
+              </span>
+              <button type="button" class="sp-play" id="spPlay">
+                <svg class="i-pause" viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+                <svg class="i-play" viewBox="0 0 24 24"><polygon points="7 4 19 12 7 20 7 4"/></svg>
+                <span data-label>Pausar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-bottom fade-in">
+          <div class="sp-highlights">
+            <div><strong>0</strong><span data-i18n="sp.h1">dependencias de ejecución</span></div>
+            <div><strong>.xlsx</strong><span data-i18n="sp.h2">lector y escritor propios, sin librerías</span></div>
+            <div><strong>SHA-256</strong><span data-i18n="sp.h3">contraseñas con sal, cuentas locales</span></div>
+            <div><strong>5</strong><span data-i18n="sp.h4">acciones masivas sobre el inventario</span></div>
+          </div>
+          <div class="sp-actions">
+            <div class="card-techs">
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">Vite</span>
+              <span class="tech-badge">LocalStorage</span>
+              <span class="tech-badge">SVG / SMIL</span>
+            </div>
+            <a href="https://inventario-project-chi.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <span data-i18n="sp.cta">Probar en vivo</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="section-head fade-in">
+          <p class="eyebrow" data-i18n="services.eyebrow">Servicios</p>
+          <h2 class="section-title" data-i18n="services.title">Cómo puedo ayudarte</h2>
+          <p class="section-sub" data-i18n="services.sub">
+            Soluciones con foco en calidad, rendimiento y experiencia de usuario.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card fade-in">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="s.t1">Desarrollo Frontend</h3>
+            <p class="service-desc" data-i18n="s.d1">
+              Interfaces modernas con React, Vue o Vanilla JS. Rendimiento,
+              accesibilidad y código limpio y escalable.
+            </p>
+          </div>
+
+          <div class="service-card fade-in" style="transition-delay: 0.06s">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="s.t2">Desarrollo Backend</h3>
+            <p class="service-desc" data-i18n="s.d2">
+              APIs REST y lógica de negocio robusta con .NET, Node.js o Python.
+              Bases de datos SQL/NoSQL y autenticación segura.
+            </p>
+          </div>
+
+          <div class="service-card fade-in" style="transition-delay: 0.12s">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="s.t3">Aplicaciones Full Stack</h3>
+            <p class="service-desc" data-i18n="s.d3">
+              Del diseño al despliegue: integro frontend, backend y DevOps para
+              entregar productos listos para producción.
+            </p>
+          </div>
+
+          <div class="service-card fade-in" style="transition-delay: 0.06s">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            </div>
+            <h3 class="service-title" data-i18n="s.t4">Consultoría Técnica</h3>
+            <p class="service-desc" data-i18n="s.d4">
+              Asesoría en arquitectura de software, revisión de código y buenas
+              prácticas para escalar con confianza.
+            </p>
+          </div>
+
+          <div class="service-card fade-in" style="transition-delay: 0.18s">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="s.t5">Integraciones y APIs</h3>
+            <p class="service-desc" data-i18n="s.d5">
+              Conexión de servicios externos, pasarelas de pago, OAuth y
+              webhooks para automatizar flujos de trabajo.
+            </p>
+          </div>
+
+          <div class="service-card fade-in" style="transition-delay: 0.24s">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></svg>
+            </div>
+            <h3 class="service-title" data-i18n="s.t6">Despliegue y DevOps</h3>
+            <p class="service-desc" data-i18n="s.d6">
+              CI/CD, contenedores Docker y despliegue en VPS o cloud. Tu
+              proyecto en producción de forma rápida y segura.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes" class="section-alt">
+      <div class="container">
+        <div class="section-head fade-in">
+          <p class="eyebrow" data-i18n="plans.eyebrow">Planes freelance</p>
+          <h2 class="section-title" data-i18n="plans.title">Inversión clara según tu proyecto</h2>
+          <p class="section-sub" data-i18n="plans.sub">
+            Elige el plan que mejor se adapte a lo que necesitas hoy, con entregas definidas y código limpio.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card fade-in">
+            <span class="plan-tier" data-i18n="plans.p1.tier">Básico</span>
+            <h3 class="plan-title" data-i18n="plans.p1.title">Landing / Web Esencial</h3>
+            <p class="plan-desc" data-i18n="plans.p1.desc">
+              Ideal para negocios, marcas personales o lanzamientos que necesitan presencia profesional rápida.
+            </p>
+            <div class="plan-price">
+              <strong>$600.000</strong>
+              <span>COP</span>
+            </div>
+            <ul class="plan-features">
+              <li data-i18n="plans.p1.f1">Diseño moderno y 100% adaptable a móviles</li>
+              <li data-i18n="plans.p1.f2">Hasta 4 secciones personalizadas</li>
+              <li data-i18n="plans.p1.f3">Botón de WhatsApp y formulario de contacto</li>
+              <li data-i18n="plans.p1.f4">SEO básico y despliegue en producción</li>
+              <li data-i18n="plans.p1.f5">Entrega estimada: 5 a 7 días</li>
+            </ul>
+            <a href="mailto:ivandavidmejiamendez@gmail.com?subject=Solicitud%20de%20plan%3A%20Landing%20%2F%20Web%20Esencial" class="btn btn-outline plan-cta" data-i18n="plans.cta">Solicitar plan</a>
+          </article>
+
+          <article class="plan-card is-featured fade-in" style="transition-delay: 0.08s">
+            <span class="plan-badge" data-i18n="plans.popular">Más popular</span>
+            <span class="plan-tier" data-i18n="plans.p2.tier">Profesional</span>
+            <h3 class="plan-title" data-i18n="plans.p2.title">Web + Backend / Panel</h3>
+            <p class="plan-desc" data-i18n="plans.p2.desc">
+              Para negocios en crecimiento que necesitan datos dinámicos, base de datos y autogestión.
+            </p>
+            <div class="plan-price">
+              <strong>$1.200.000</strong>
+              <span>COP</span>
+            </div>
+            <ul class="plan-features">
+              <li data-i18n="plans.p2.f1">Todo lo incluido en el Plan Esencial</li>
+              <li data-i18n="plans.p2.f2">Panel administrativo para gestionar contenido</li>
+              <li data-i18n="plans.p2.f3">API REST + base de datos (.NET, Node.js o Python)</li>
+              <li data-i18n="plans.p2.f4">Inicio de sesión y control de roles</li>
+              <li data-i18n="plans.p2.f5">Entrega estimada: 2 a 3 semanas</li>
+            </ul>
+            <a href="mailto:ivandavidmejiamendez@gmail.com?subject=Solicitud%20de%20plan%3A%20Web%20%2B%20Backend%20%2F%20Panel" class="btn btn-primary plan-cta" data-i18n="plans.cta">Solicitar plan</a>
+          </article>
+
+          <article class="plan-card fade-in" style="transition-delay: 0.16s">
+            <span class="plan-tier" data-i18n="plans.p3.tier">A medida</span>
+            <h3 class="plan-title" data-i18n="plans.p3.title">Sistema Full Stack Pro</h3>
+            <p class="plan-desc" data-i18n="plans.p3.desc">
+              Aplicaciones completas, MVPs o plataformas con integraciones avanzadas y despliegue dedicado.
+            </p>
+            <div class="plan-price">
+              <strong>$2.000.000</strong>
+              <span>COP</span>
+            </div>
+            <ul class="plan-features">
+              <li data-i18n="plans.p3.f1">Arquitectura Full Stack escalable a medida</li>
+              <li data-i18n="plans.p3.f2">Pasarelas de pago, webhooks o APIs externas</li>
+              <li data-i18n="plans.p3.f3">Despliegue en VPS / Cloud con Docker y CI/CD</li>
+              <li data-i18n="plans.p3.f4">Soporte prioritario y 30 días de garantía</li>
+              <li data-i18n="plans.p3.f5">Entrega estimada: 3 a 5 semanas</li>
+            </ul>
+            <a href="mailto:ivandavidmejiamendez@gmail.com?subject=Solicitud%20de%20plan%3A%20Sistema%20Full%20Stack%20Pro" class="btn btn-outline plan-cta" data-i18n="plans.cta">Solicitar plan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-card fade-in">
+          <div class="contact-rocket" aria-hidden="true">
+            <div class="contact-rocket-float">
+              <svg viewBox="0 0 100 158" role="presentation">
+                <defs>
+                  <linearGradient id="rocketFlameGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e7eef6" />
+                    <stop offset="45%" stop-color="#9db8d8" />
+                    <stop offset="100%" stop-color="#2f5e8c" />
+                  </linearGradient>
+                </defs>
+                <path class="rk-body" d="M50 6c15 18 22 40 22 62v30H28V68c0-22 7-44 22-62Z" fill="#e7eef6" />
+                <path d="M50 8c12 15 18 33 20 50H30c2-17 8-35 20-50Z" fill="#c9d8ea" opacity="0.75" />
+                <path d="M28 72 10 102l18-6V72Z" fill="#24496f" />
+                <path d="M72 72 90 102 72 96V72Z" fill="#24496f" />
+                <rect x="28" y="94" width="44" height="8" rx="4" fill="#2f5e8c" />
+                <circle cx="50" cy="52" r="11" fill="#10233f" />
+                <circle cx="50" cy="52" r="8" fill="#2f5e8c" />
+                <circle cx="47" cy="49" r="3" fill="#9db8d8" />
+                <path d="M38 102h24l-4 12H42l-4-12Z" fill="#0a1626" />
+                <g class="flame">
+                  <path d="M50 114c-9 10-12 20-12 26 0 8 5 14 12 14s12-6 12-14c0-6-3-16-12-26Z" fill="url(#rocketFlameGrad)" />
+                  <path d="M50 120c-5 7-7 13-7 17 0 5 3 9 7 9s7-4 7-9c0-4-2-10-7-17Z" fill="#d8e8f7" />
+                </g>
+                <g class="sparks">
+                  <circle class="spark" cx="42" cy="150" r="2" fill="#9db8d8" />
+                  <circle class="spark" cx="50" cy="154" r="1.6" fill="#c9d8ea" />
+                  <circle class="spark" cx="58" cy="150" r="2" fill="#9db8d8" />
+                  <circle class="spark" cx="50" cy="148" r="1.4" fill="#e7eef6" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <p class="eyebrow" data-i18n="contact.eyebrow">Contacto</p>
+          <h2 data-i18n="contact.title">¿Tienes un proyecto en mente?</h2>
+          <p data-i18n="contact.sub">
+            Hablemos de tus objetivos. Respondo en menos de 24 horas y con
+            propuestas claras y sin compromiso.
+          </p>
+          <div class="contact-btns">
+            <a href="mailto:ivandavidmejiamendez@gmail.com" class="btn btn-light">
+              <span data-i18n="contact.write">Escríbeme</span>
+              <svg viewBox="0 0 24 24">
+                <polyline points="22 6 12 13 2 6" />
+                <rect x="2" y="3" width="20" height="18" rx="2" />
+              </svg>
+            </a>
+            <a href="https://github.com/ivandev23" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span data-i18n="contact.gh">Ver GitHub</span>
+              <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.49-1.1-1.49-.9-.63.07-.62.07-.62 1 .07 1.52 1.05 1.52 1.05.89 1.56 2.33 1.11 2.9.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.7.11 2.5.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49C19.13 20.63 22 16.79 22 12.26 22 6.58 17.52 2 12 2z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ivandev23" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span data-i18n="contact.li">Ver LinkedIn</span>
+              <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#inicio" class="footer-logo">
+              <span class="logo-mark" style="background: #2f5e8c">π</span>
+              Ivan Mejía
+            </a>
+            <p class="footer-tagline" data-i18n="footer.tagline">
+              Desarrollo soluciones web modernas con código de calidad, foco en
+              el usuario y entrega real.
+            </p>
+            <div class="social-links">
+              <a href="https://github.com/ivandev23" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.1-1.49-1.1-1.49-.9-.63.07-.62.07-.62 1 .07 1.52 1.05 1.52 1.05.89 1.56 2.33 1.11 2.9.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.7.11 2.5.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49C19.13 20.63 22 16.79 22 12.26 22 6.58 17.52 2 12 2z" />
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/ivandev23" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
+                </svg>
+              </a>
+              <a href="mailto:ivandavidmejiamendez@gmail.com" class="social-link" aria-label="Email">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.nav">Navegación</h4>
+            <ul>
+              <li><a href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
+              <li><a href="#sobre-mi" data-i18n="nav.sobre">Sobre mí</a></li>
+              <li><a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
+              <li><a href="#planes" data-i18n="nav.planes">Planes</a></li>
+              <li><a href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.services">Servicios</h4>
+            <ul>
+              <li><a href="#servicios" data-i18n="footer.serv1">Frontend</a></li>
+              <li><a href="#servicios" data-i18n="footer.serv2">Backend</a></li>
+              <li><a href="#servicios" data-i18n="footer.serv3">Full Stack</a></li>
+              <li><a href="#servicios" data-i18n="footer.serv4">Consultoría</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.contact">Contacto</h4>
+            <ul>
+              <li><a href="mailto:ivandavidmejiamendez@gmail.com">ivandavidmejiamendez@gmail.com</a></li>
+              <li><a href="https://github.com/ivandev23" target="_blank" rel="noopener noreferrer">GitHub - ivandev23</a></li>
+              <li><a href="#contacto" data-i18n="footer.avail">Disponibilidad</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 <a href="#inicio">Ivan Mejía</a>. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+          <div class="footer-status">
+            <span class="avail-dot" aria-hidden="true"></span>
+            <span data-i18n="footer.status">Disponible para proyectos</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL VISTA PREVIA INTERACTIVA -->
+    <div id="imageLightbox" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Vista previa interactiva">
+      <div class="lightbox-backdrop"></div>
+      <div class="lightbox-content">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar vista previa">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- Vista del sitio interactivo (iframe) -->
+        <div id="liveView" class="preview-viewport is-live">
+          <div class="preview-loader" id="browserLoader">
+            <div class="loader-spinner"></div>
+          </div>
+          <iframe id="browserIframe" src="" title="Vista previa interactiva" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+
+        <!-- Vista de la imagen / captura (para repos o sitios con bloqueo) -->
+        <figure id="imageView" class="preview-viewport is-image" style="display: none;">
+          <img id="lightboxImg" src="" alt="" />
+        </figure>
+
+        <!-- Footer bonito con título, aviso, controles de zoom y botón de abrir -->
+        <footer class="lightbox-footer">
+          <span id="lightboxTitle" class="lightbox-title"></span>
+          <span class="lightbox-hint" data-i18n="ui.lbHint">Toca o haz clic fuera para cerrar</span>
+          <div class="lightbox-actions">
+            <div class="preview-zoom-ctrl" id="previewZoomCtrl" title="Ajustar zoom de la vista previa">
+              <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Reducir zoom">−</button>
+              <button type="button" class="zoom-value" id="zoomValue" title="Alternar zoom (80% / 100%)">80%</button>
+              <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Aumentar zoom">+</button>
+            </div>
+            <a id="browserExternal" href="#" target="_blank" rel="noopener noreferrer" class="preview-link-btn" title="Abrir sitio en pestaña nueva">
+              <span data-i18n="ui.openSite">Abrir sitio</span>
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script src="./src/js/i18n.js?v=6"></script>
+    <script src="./src/js/main.js?v=2"></script>
+    <script src="./src/js/stockpro.js?v=1"></script>
+    <script src="./src/js/vibrant.js?v=2"></script>
+  </body>
+</html>
