@@ -271,7 +271,7 @@
 
 /* ── Filtros de proyectos ─────────────────────────────────── */
 .project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 32px; }
-.pf-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.pf-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s; }
 .pf-btn:hover { color: var(--text); border-color: var(--slate-400); }
 .pf-btn.active { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
 [data-theme="dark"] .pf-btn.active { background: #ededf0; border-color: #ededf0; color: #0b0b0d; }

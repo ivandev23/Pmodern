@@ -49,26 +49,33 @@ const nav = document.getElementById("mainNav");
 const hero = document.getElementById("inicio");
 let lastY = window.scrollY;
 let heroBottom = 0;
+let navTicking = false;
 
 function updateHeroBottom() {
-  heroBottom = hero.getBoundingClientRect().bottom;
+  heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
 }
 updateHeroBottom();
-window.addEventListener("resize", updateHeroBottom);
+window.addEventListener("resize", updateHeroBottom, { passive: true });
+window.addEventListener("load", updateHeroBottom, { passive: true });
 
 window.addEventListener(
   "scroll",
   () => {
-    const y = window.scrollY;
-    const pastHero = y > heroBottom - 8;
-    if (pastHero && y > lastY && !nav.classList.contains("nav-hidden") && !menu.classList.contains("open")) {
-      nav.classList.add("nav-hidden");
-      nav.classList.remove("nav-visible");
-    } else if ((!pastHero || y < lastY) && nav.classList.contains("nav-hidden")) {
-      nav.classList.remove("nav-hidden");
-      nav.classList.add("nav-visible");
-    }
-    lastY = y;
+    if (navTicking) return;
+    navTicking = true;
+    requestAnimationFrame(() => {
+      navTicking = false;
+      const y = window.scrollY;
+      const pastHero = y > heroBottom - 8;
+      if (pastHero && y > lastY && !nav.classList.contains("nav-hidden") && !menu.classList.contains("open")) {
+        nav.classList.add("nav-hidden");
+        nav.classList.remove("nav-visible");
+      } else if ((!pastHero || y < lastY) && nav.classList.contains("nav-hidden")) {
+        nav.classList.remove("nav-hidden");
+        nav.classList.add("nav-visible");
+      }
+      lastY = y;
+    });
   },
   { passive: true },
 );
@@ -103,6 +110,21 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+
+// Pausa animaciones infinitas de secciones pesadas cuando están fuera de pantalla
+(() => {
+  const animatedSections = document.querySelectorAll("#inicio, #blueemulator");
+  if (!animatedSections.length) return;
+  const offObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        e.target.classList.toggle("is-offscreen", !e.isIntersecting);
+      });
+    },
+    { rootMargin: "160px 0px" },
+  );
+  animatedSections.forEach((el) => offObserver.observe(el));
+})();
 
 const sectionIds = ["inicio", "sobre-mi", "proyectos", "servicios", "planes", "contacto"];
 const navLinks = document.querySelectorAll(".nav-links a");
@@ -161,6 +183,7 @@ const counterObserver = new IntersectionObserver(
 document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observe(el));
 
 (() => {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   const icons = document.querySelectorAll(".stack-icon[data-info]");
   if (!icons.length) return;
 
@@ -230,6 +253,27 @@ document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observ
   let ringX = -100;
   let ringY = -100;
   let inZone = false;
+  let cursorRaf = 0;
+
+  function cursorLoop() {
+    if (!inZone) {
+      cursorRaf = 0;
+      return;
+    }
+    dotX += (mouseX - dotX) * 0.45;
+    dotY += (mouseY - dotY) * 0.45;
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+
+    const qdx = Math.round(dotX * 10) / 10;
+    const qdy = Math.round(dotY * 10) / 10;
+    const qrx = Math.round(ringX * 10) / 10;
+    const qry = Math.round(ringY * 10) / 10;
+
+    dot.style.transform = `translate3d(${qdx}px, ${qdy}px, 0) translate(-50%, -50%)`;
+    ring.style.transform = `translate3d(${qrx}px, ${qry}px, 0) translate(-50%, -50%)`;
+    cursorRaf = requestAnimationFrame(cursorLoop);
+  }
 
   function showCursor() {
     if (!isFinePointer() || inZone) return;
@@ -239,11 +283,16 @@ document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observ
     dot.style.visibility = "visible";
     ring.style.opacity = "1";
     ring.style.visibility = "visible";
+    if (!cursorRaf) cursorRaf = requestAnimationFrame(cursorLoop);
   }
 
   function hideCursor() {
     if (!inZone) return;
     inZone = false;
+    if (cursorRaf) {
+      cancelAnimationFrame(cursorRaf);
+      cursorRaf = 0;
+    }
     document.body.classList.remove("in-projects-zone");
     dot.style.opacity = "0";
     dot.style.visibility = "hidden";
@@ -338,24 +387,6 @@ document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observ
     },
     { passive: true },
   );
-
-  (function loop() {
-    if (inZone) {
-      dotX += (mouseX - dotX) * 0.45;
-      dotY += (mouseY - dotY) * 0.45;
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-
-      const qdx = Math.round(dotX * 10) / 10;
-      const qdy = Math.round(dotY * 10) / 10;
-      const qrx = Math.round(ringX * 10) / 10;
-      const qry = Math.round(ringY * 10) / 10;
-
-      dot.style.transform = `translate3d(${qdx}px, ${qdy}px, 0) translate(-50%, -50%)`;
-      ring.style.transform = `translate3d(${qrx}px, ${qry}px, 0) translate(-50%, -50%)`;
-    }
-    requestAnimationFrame(loop);
-  })();
 })();
 
 // ── MODAL VISTA PREVIA INTERACTIVA (LIMPIO) ──

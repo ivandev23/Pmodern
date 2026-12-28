@@ -78,6 +78,7 @@ body {
 section {
   padding: 96px 5%;
   scroll-margin-top: calc(var(--nav-h) + 12px);
+  contain: layout style;
 }
 
 .container {
@@ -1069,6 +1070,7 @@ nav.nav-visible {
   overflow: hidden;
   border: 3px solid rgba(186, 230, 253, 0.35);
   animation: blueemuSpin 14s linear infinite;
+  will-change: transform;
   transition: border-color 0.3s ease;
 }
 .blueemu-disc.is-playing .blueemu-disc-art {

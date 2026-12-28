@@ -12,13 +12,28 @@
   bar.className = "scroll-progress";
   bar.setAttribute("aria-hidden", "true");
   document.body.appendChild(bar);
+  let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  let progressPending = false;
+  const paintProgress = () => {
+    progressPending = false;
+    bar.style.setProperty("--progress", maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll).toFixed(4) : 0);
+  };
   const updateProgress = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.setProperty("--progress", max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+    if (progressPending) return;
+    progressPending = true;
+    requestAnimationFrame(paintProgress);
+  };
+  const refreshScrollMetrics = () => {
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    updateProgress();
   };
   window.addEventListener("scroll", updateProgress, { passive: true });
-  window.addEventListener("resize", updateProgress);
-  updateProgress();
+  window.addEventListener("resize", refreshScrollMetrics, { passive: true });
+  window.addEventListener("load", refreshScrollMetrics, { passive: true });
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(refreshScrollMetrics).observe(document.body);
+  }
+  paintProgress();
 
   // ── Texto rotativo del hero (efecto máquina de escribir) ──
   const word = document.querySelector(".rotator-word");
@@ -51,18 +66,15 @@
     }
   }
 
-  if (reduced) return;
+  if (reduced || !finePointer) return;
 
-  // ── Brillo que sigue al cursor + parallax del hero ──
+  // ── Brillo que sigue al cursor + parallax del hero (solo puntero fino) ──
   const hero = document.getElementById("inicio");
   const orbit = document.querySelector(".hero-orbit");
-  let glow = null;
-  if (finePointer) {
-    glow = document.createElement("div");
-    glow.className = "cursor-glow";
-    glow.setAttribute("aria-hidden", "true");
-    document.body.appendChild(glow);
-  }
+  const glow = document.createElement("div");
+  glow.className = "cursor-glow";
+  glow.setAttribute("aria-hidden", "true");
+  document.body.appendChild(glow);
 
   let mx = window.innerWidth / 2;
   let my = window.innerHeight / 2;
@@ -72,32 +84,12 @@
   let heroY = 0;
   let tHeroX = 0;
   let tHeroY = 0;
+  let rafId = 0;
 
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      if (e.pointerType !== "mouse") return;
-      mx = e.clientX;
-      my = e.clientY;
-      glow?.classList.add("on");
-      if (hero) {
-        const r = hero.getBoundingClientRect();
-        if (my >= r.top && my <= r.bottom) {
-          tHeroX = (mx / window.innerWidth - 0.5) * 2;
-          tHeroY = ((my - r.top) / r.height - 0.5) * 2;
-          hero.style.setProperty("--sx", `${((mx - r.left) / r.width) * 100}%`);
-          hero.style.setProperty("--sy", `${((my - r.top) / r.height) * 100}%`);
-        }
-      }
-    },
-    { passive: true },
-  );
-  document.addEventListener("mouseleave", () => glow?.classList.remove("on"));
-
-  (function loop() {
+  function tickLoop() {
     gx = lerp(gx, mx, 0.12);
     gy = lerp(gy, my, 0.12);
-    if (glow) glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+    glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
     heroX = lerp(heroX, tHeroX, 0.06);
     heroY = lerp(heroY, tHeroY, 0.06);
     if (hero) {
@@ -108,10 +100,43 @@
       orbit.style.setProperty("--ry", `${(heroX * 10).toFixed(2)}deg`);
       orbit.style.setProperty("--rx", `${(-heroY * 8).toFixed(2)}deg`);
     }
-    requestAnimationFrame(loop);
-  })();
+    const settled =
+      Math.abs(gx - mx) < 0.05 &&
+      Math.abs(gy - my) < 0.05 &&
+      Math.abs(heroX - tHeroX) < 0.001 &&
+      Math.abs(heroY - tHeroY) < 0.001;
+    if (settled) {
+      rafId = 0;
+      return;
+    }
+    rafId = requestAnimationFrame(tickLoop);
+  }
 
-  if (!finePointer) return;
+  function wakeLoop() {
+    if (!rafId) rafId = requestAnimationFrame(tickLoop);
+  }
+
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType !== "mouse") return;
+      mx = e.clientX;
+      my = e.clientY;
+      glow.classList.add("on");
+      if (hero) {
+        const r = hero.getBoundingClientRect();
+        if (my >= r.top && my <= r.bottom) {
+          tHeroX = (mx / window.innerWidth - 0.5) * 2;
+          tHeroY = ((my - r.top) / r.height - 0.5) * 2;
+          hero.style.setProperty("--sx", `${((mx - r.left) / r.width) * 100}%`);
+          hero.style.setProperty("--sy", `${((my - r.top) / r.height) * 100}%`);
+        }
+      }
+      wakeLoop();
+    },
+    { passive: true },
+  );
+  document.addEventListener("mouseleave", () => glow.classList.remove("on"));
 
   // ── Tarjetas con inclinación 3D y reflejo ──
   const tiltTargets = document.querySelectorAll(".project-card, .service-card, .plan-card, .stat, .profile-card");

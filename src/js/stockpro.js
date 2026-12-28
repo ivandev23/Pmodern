@@ -18,6 +18,7 @@
   let hovering = false;
   let paused = reduced;
   let started = false;
+  let rafId = 0;
 
   const loadDemos = () =>
     new Promise((resolve, reject) => {
@@ -37,10 +38,32 @@
     playBtn.querySelector("[data-label]").textContent = label(paused ? "sp.play" : "sp.pause");
   }
 
+  function tick() {
+    rafId = 0;
+    if (!svg || !svg.getCurrentTime || reduced || !visible || hovering || paused || document.hidden) return;
+    const key = tabs[idx].dataset.demo;
+    const p = Math.min(1, svg.getCurrentTime() / DUR[key]);
+    tabs[idx].style.setProperty("--p", p.toFixed(4));
+    if (p >= 1) {
+      show(idx + 1);
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
   function sync() {
     if (!svg || !svg.pauseAnimations) return;
-    if (visible && !hovering && !paused) svg.unpauseAnimations();
-    else svg.pauseAnimations();
+    const active = visible && !hovering && !paused && !document.hidden;
+    if (active) {
+      svg.unpauseAnimations();
+      if (!reduced && !rafId) rafId = requestAnimationFrame(tick);
+    } else {
+      svg.pauseAnimations();
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
   }
 
   function show(i, fromUser = false) {
@@ -68,17 +91,6 @@
       tabs[idx].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     }
   }
-
-  // La barra de progreso de la pestaña activa sigue el reloj del SVG
-  (function tick() {
-    if (svg && svg.getCurrentTime && !reduced) {
-      const key = tabs[idx].dataset.demo;
-      const p = Math.min(1, svg.getCurrentTime() / DUR[key]);
-      tabs[idx].style.setProperty("--p", p.toFixed(4));
-      if (p >= 1) show(idx + 1);
-    }
-    requestAnimationFrame(tick);
-  })();
 
   tabs.forEach((t, i) => {
     t.addEventListener("click", () => show(i, true));
@@ -123,6 +135,8 @@
     (entries) => entries.forEach((e) => { visible = e.isIntersecting; sync(); }),
     { threshold: 0.3 },
   ).observe(stage);
+
+  document.addEventListener("visibilitychange", sync);
 })();
 
 // ── FILTROS DE PROYECTOS ──
