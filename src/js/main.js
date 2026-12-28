@@ -638,3 +638,89 @@ document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observ
 
   window.addEventListener("pageshow", resetLoader);
 })();
+
+// ── BLUEEMULATOR: MÚSICA Y ANIMACIONES DEL DISCO ──
+(() => {
+  const disc = document.getElementById("blueemuDisc");
+  const audio = document.getElementById("blueemuAudio");
+  const wrap = disc ? disc.closest(".blueemu-disc-wrap") : null;
+  const discArt = disc ? disc.querySelector(".blueemu-disc-art") : null;
+  const statusText = wrap ? wrap.querySelector(".blueemu-status-text") : null;
+  if (!disc || !audio || !wrap) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  audio.volume = 0.65;
+
+  function updateSpinRate(playing) {
+    if (reduced || !discArt || !discArt.getAnimations) return;
+    try {
+      const rate = playing ? 3.2 : 1;
+      discArt.getAnimations().forEach((anim) => {
+        if (typeof anim.updatePlaybackRate === "function") {
+          anim.updatePlaybackRate(rate);
+        } else {
+          anim.playbackRate = rate;
+        }
+      });
+    } catch (_) {}
+  }
+
+  function syncText(playing) {
+    if (!statusText) return;
+    const key = playing ? "blue.discPlaying" : "blue.discIdle";
+    statusText.dataset.i18n = key;
+    if (window.I18N) {
+      statusText.textContent = I18N.t(key);
+    } else {
+      statusText.textContent = playing
+        ? "Sonando · Toca para pausar"
+        : "Toca el disco para escuchar";
+    }
+  }
+
+  function setPlaying(playing) {
+    disc.classList.toggle("is-playing", playing);
+    wrap.classList.toggle("is-playing", playing);
+    disc.setAttribute("aria-pressed", String(playing));
+    syncText(playing);
+    updateSpinRate(playing);
+  }
+
+  function stopAudio() {
+    if (!audio.paused) audio.pause();
+    setPlaying(false);
+  }
+
+  disc.addEventListener("click", () => {
+    if (!audio.paused) {
+      stopAudio();
+      return;
+    }
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
+    } else {
+      setPlaying(true);
+    }
+  });
+
+  audio.addEventListener("pause", () => setPlaying(false));
+  audio.addEventListener("ended", () => setPlaying(false));
+  audio.addEventListener("error", () => setPlaying(false));
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !audio.paused) {
+      stopAudio();
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (!audio.paused) stopAudio();
+  });
+
+  document.addEventListener("i18nchange", () => {
+    syncText(!audio.paused);
+  });
+})();

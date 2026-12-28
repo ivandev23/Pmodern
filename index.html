@@ -27,9 +27,9 @@
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
-    <link rel="stylesheet" href="./src/styles/globals.css?v=15" />
+    <link rel="stylesheet" href="./src/styles/globals.css?v=16" />
     <link rel="stylesheet" href="./src/styles/stockpro.css?v=1" />
-    <link rel="stylesheet" href="./src/styles/vibrant.css?v=8" />
+    <link rel="stylesheet" href="./src/styles/vibrant.css?v=9" />
     <script>
       try {
         document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");
@@ -369,14 +369,35 @@
         </div>
 
         <div class="blueemu-disc-wrap fade-in" style="transition-delay: 0.14s">
-          <div class="blueemu-disc" aria-hidden="true">
-            <div class="blueemu-disc-ring"></div>
-            <div class="blueemu-disc-art">
+          <button
+            type="button"
+            class="blueemu-disc"
+            id="blueemuDisc"
+            aria-pressed="false"
+            data-i18n-attr="aria-label:blue.discAria"
+            aria-label="Reproducir o pausar música del disco"
+          >
+            <span class="blueemu-wave w1" aria-hidden="true"></span>
+            <span class="blueemu-wave w2" aria-hidden="true"></span>
+            <span class="blueemu-disc-ring" aria-hidden="true"></span>
+            <span class="blueemu-disc-art" aria-hidden="true">
               <img src="./public/img/disco.png" alt="" loading="lazy" />
-            </div>
-            <div class="blueemu-disc-sheen"></div>
-            <div class="blueemu-disc-hub"></div>
+            </span>
+            <span class="blueemu-disc-sheen" aria-hidden="true"></span>
+            <span class="blueemu-disc-hub" aria-hidden="true"></span>
+          </button>
+
+          <div class="blueemu-disc-status" id="blueemuDiscStatus" aria-live="polite">
+            <span class="blueemu-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="blueemu-status-text" data-i18n="blue.discIdle">Toca el disco para escuchar</span>
           </div>
+
+          <audio
+            id="blueemuAudio"
+            src="./public/music/Home%20Resonance%20but%20the%20beat%20pattern%20is%201%203%207%206%208%20and%20it%E2%80%99s%20reversed.mp3"
+            preload="none"
+            loop
+          ></audio>
         </div>
       </div>
     </section>
@@ -1196,8 +1217,8 @@
       </div>
     </div>
 
-    <script src="./src/js/i18n.js?v=9"></script>
-    <script src="./src/js/main.js?v=3"></script>
+    <script src="./src/js/i18n.js?v=10"></script>
+    <script src="./src/js/main.js?v=4"></script>
     <script src="./src/js/stockpro.js?v=1"></script>
     <script src="./src/js/vibrant.js?v=2"></script>
   </body>
