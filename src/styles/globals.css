@@ -834,6 +834,238 @@ nav.nav-visible {
   border-bottom: 1px solid var(--border);
 }
 
+/* ── BLUEEMULATOR SHOWCASE ── */
+.blueemu-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 104px 5%;
+  background: #060b12;
+  color: #eef6ff;
+  isolation: isolate;
+  border-top: 1px solid rgba(186, 230, 253, 0.14);
+  border-bottom: 1px solid rgba(186, 230, 253, 0.14);
+}
+.blueemu-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.blueemu-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.62;
+  filter: blur(1.5px) saturate(0.92);
+  transform: scale(1.03);
+}
+.blueemu-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(5, 9, 15, 0.92) 0%,
+      rgba(6, 11, 18, 0.84) 48%,
+      rgba(8, 14, 24, 0.66) 100%
+    ),
+    radial-gradient(620px 420px at 78% 50%, rgba(125, 211, 252, 0.14), transparent 70%),
+    linear-gradient(
+      to top,
+      rgba(5, 9, 15, 0.86) 0%,
+      transparent 24%,
+      transparent 76%,
+      rgba(5, 9, 15, 0.72) 100%
+    );
+}
+.blueemu-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 56px;
+  align-items: center;
+}
+.blueemu-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.blueemu-top .eyebrow {
+  margin-bottom: 0;
+  color: #bae6fd;
+}
+.blueemu-top .eyebrow::before {
+  background: #7dd3fc;
+}
+.blueemu-creator {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(186, 230, 253, 0.1);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  color: #d8f0ff;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.blueemu-title {
+  font-size: clamp(2.3rem, 4.8vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+.blueemu-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  font-weight: 600;
+  color: #bae6fd;
+  margin-bottom: 18px;
+}
+.blueemu-desc {
+  font-size: 1rem;
+  color: #c7d9ec;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  max-width: 580px;
+}
+.blueemu-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 22px;
+  margin-bottom: 26px;
+  max-width: 580px;
+}
+.blueemu-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e6f2ff;
+}
+.blueemu-features svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  stroke: #7dd3fc;
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blueemu-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.blueemu-hero .tech-badge {
+  background: rgba(186, 230, 253, 0.09);
+  border: 1px solid rgba(186, 230, 253, 0.22);
+  color: #e0f2fe;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.blueemu-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.blueemu-cta {
+  background: #cfe9ff;
+  color: #06101b;
+  border-color: transparent;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(125, 211, 252, 0.25);
+}
+.blueemu-cta:hover {
+  background: #e6f4ff;
+  color: #050c14;
+  box-shadow: 0 14px 34px rgba(125, 211, 252, 0.36);
+}
+.blueemu-disc-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.blueemu-disc {
+  position: relative;
+  width: min(320px, 74vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 44px rgba(125, 211, 252, 0.2);
+}
+.blueemu-disc-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(186, 230, 253, 0.26);
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.14) 52%, transparent 72%);
+  pointer-events: none;
+}
+.blueemu-disc-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(186, 230, 253, 0.35);
+  animation: blueemuSpin 14s linear infinite;
+}
+.blueemu-disc-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.blueemu-disc-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 35deg,
+    rgba(255, 255, 255, 0.15) 0deg,
+    transparent 55deg,
+    transparent 175deg,
+    rgba(186, 230, 253, 0.14) 215deg,
+    transparent 275deg,
+    rgba(255, 255, 255, 0.15) 360deg
+  );
+}
+.blueemu-disc-hub {
+  position: absolute;
+  width: 17%;
+  height: 17%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #060b12;
+  border: 4px solid rgba(186, 230, 253, 0.44);
+  box-shadow: 0 0 0 6px rgba(6, 11, 18, 0.45), inset 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+@keyframes blueemuSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .card-techs {
   display: flex;
   flex-wrap: wrap;
@@ -2434,6 +2666,25 @@ body.modal-open {
   .preview-link-btn {
     padding: 5px 10px;
     font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .blueemu-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .blueemu-disc {
+    width: min(250px, 64vw);
+  }
+}
+
+@media (max-width: 600px) {
+  .blueemu-hero {
+    padding: 76px 5%;
+  }
+  .blueemu-features {
+    grid-template-columns: 1fr;
   }
 }
 

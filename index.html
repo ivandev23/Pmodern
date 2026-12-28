@@ -27,9 +27,9 @@
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
-    <link rel="stylesheet" href="./src/styles/globals.css?v=13" />
+    <link rel="stylesheet" href="./src/styles/globals.css?v=14" />
     <link rel="stylesheet" href="./src/styles/stockpro.css?v=1" />
-    <link rel="stylesheet" href="./src/styles/vibrant.css?v=7" />
+    <link rel="stylesheet" href="./src/styles/vibrant.css?v=8" />
     <script>
       try {
         document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");
@@ -291,6 +291,90 @@
             <img class="stack-icon" src="https://skillicons.dev/icons?i=bootstrap"  data-tk="bootstrap" alt="Bootstrap" loading="lazy" data-name="Bootstrap" data-info="Framework CSS con componentes y grid responsivo." />
             <img class="stack-icon" src="https://skillicons.dev/icons?i=mongodb"  data-tk="mongodb" alt="MongoDB" loading="lazy" data-name="MongoDB" data-info="Base de datos NoSQL orientada a documentos." />
             <img class="stack-icon" src="https://skillicons.dev/icons?i=sqlite"  data-tk="sqlite" alt="SQLite" loading="lazy" data-name="SQLite" data-info="Base de datos relacional ligera embebida." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blueemulator" class="blueemu-hero">
+      <div class="blueemu-bg" aria-hidden="true">
+        <img
+          src="./public/img/BlueEmulatorFondo.png"
+          alt=""
+          loading="lazy"
+        />
+      </div>
+      <div class="blueemu-overlay" aria-hidden="true"></div>
+
+      <div class="container blueemu-inner">
+        <div class="blueemu-content fade-in">
+          <div class="blueemu-top">
+            <p class="eyebrow" data-i18n="blue.eyebrow">Proyecto destacado</p>
+            <span class="blueemu-creator" data-i18n="blue.creator">Creado por Ivan Mejía (ivandev23)</span>
+          </div>
+
+          <h2 class="blueemu-title">BlueEmulator</h2>
+          <p class="blueemu-sub" data-i18n="blue.sub">
+            Emulador de PSP diseñado y desarrollado por mí
+          </p>
+
+          <p class="blueemu-desc" data-i18n="blue.desc">
+            BlueEmulator reúne la precisión de PPSSPP en una interfaz serena de
+            negro azulado y azul hielo. Lee tus discos ISO, CSO y CHD en local,
+            navega con mando o teclado y empieza a jugar sin configuraciones
+            engorrosas.
+          </p>
+
+          <ul class="blueemu-features">
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+              <span data-i18n="blue.f1">Precisión de PPSSPP en una interfaz limpia</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+              <span data-i18n="blue.f2">Lectura local de discos ISO, CSO y CHD</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+              <span data-i18n="blue.f3">Navegación directa con mando o teclado</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+              <span data-i18n="blue.f4">Empieza a jugar sin configuraciones engorrosas</span>
+            </li>
+          </ul>
+
+          <div class="blueemu-stack">
+            <span class="tech-badge">PSP Emulator</span>
+            <span class="tech-badge">PPSSPP</span>
+            <span class="tech-badge">ISO · CSO · CHD</span>
+            <span class="tech-badge">Windows · Linux</span>
+          </div>
+
+          <div class="blueemu-actions">
+            <a
+              href="https://blue-emulator-web-site.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn blueemu-cta"
+            >
+              <span data-i18n="blue.cta">Sitio oficial</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="blueemu-disc-wrap fade-in" style="transition-delay: 0.14s">
+          <div class="blueemu-disc" aria-hidden="true">
+            <div class="blueemu-disc-ring"></div>
+            <div class="blueemu-disc-art">
+              <img src="./public/img/disco.png" alt="" loading="lazy" />
+            </div>
+            <div class="blueemu-disc-sheen"></div>
+            <div class="blueemu-disc-hub"></div>
           </div>
         </div>
       </div>
@@ -1111,7 +1195,7 @@
       </div>
     </div>
 
-    <script src="./src/js/i18n.js?v=7"></script>
+    <script src="./src/js/i18n.js?v=8"></script>
     <script src="./src/js/main.js?v=3"></script>
     <script src="./src/js/stockpro.js?v=1"></script>
     <script src="./src/js/vibrant.js?v=2"></script>

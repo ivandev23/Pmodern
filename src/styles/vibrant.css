@@ -726,6 +726,27 @@ section { position: relative; }
   font-size: 1.6rem;
 }
 
+/* BlueEmulator */
+.blueemu-hero { border-color: rgba(186, 230, 253, 0.16); }
+.blueemu-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7dd3fc, #bae6fd, transparent);
+  z-index: 2;
+}
+.blueemu-title {
+  background: linear-gradient(110deg, #ffffff 25%, #bae6fd 65%, #7dd3fc 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.blueemu-cta,
+[data-theme="dark"] .blueemu-cta {
+  border-radius: 999px;
+}
+
 /* Servicios */
 .service-card { padding: 32px 28px !important; }
 .service-icon {
@@ -860,7 +881,8 @@ footer::before {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-aurora .blob, .hero-grid, .hero-ring, .hero-ring-2, .hero-chip, .hero-orbit .hero-photo-frame,
-  .logo-mark, .hero-line > span, .hero-line.grad > span, .contact-card, .stat strong, .scroll-cue span, .rotator-caret { animation: none !important; }
+  .logo-mark, .hero-line > span, .hero-line.grad > span, .contact-card, .stat strong, .scroll-cue span, .rotator-caret,
+  .blueemu-disc-art { animation: none !important; }
   .fade-in { filter: none; }
   .cursor-glow { display: none; }
 }
