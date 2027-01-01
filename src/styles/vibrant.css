@@ -713,8 +713,7 @@ section { position: relative; }
   right: -200px;
   top: 10%;
   border-radius: 50%;
-  background: var(--aurora-2);
-  filter: blur(120px);
+  background: radial-gradient(circle, var(--aurora-2) 0%, transparent 68%);
   opacity: 0.45;
   pointer-events: none;
   z-index: 0;
@@ -964,6 +963,7 @@ footer::before {
     filter: none;
     opacity: 0.5;
   }
+  .sp-window { padding: 6px; }
   .logo-mark,
   .stat strong,
   .contact-card { animation: none !important; }
@@ -979,6 +979,7 @@ footer::before {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-aurora .blob, .hero-grid, .hero-ring, .hero-ring-2, .hero-chip, .hero-orbit .hero-photo-frame,
+  .sp-window { padding: 6px; }
   .logo-mark, .hero-line > span, .hero-line.grad > span, .contact-card, .stat strong, .scroll-cue span, .rotator-caret,
   .blueemu-disc-art, .blueemu-disc-ring, .blueemu-wave, .blueemu-eq i { animation: none !important; }
   .fade-in { filter: none; }

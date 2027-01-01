@@ -7,10 +7,12 @@
   if (!section) return;
 
   const stage = document.getElementById("spDemo");
+  const tabsContainer = section.querySelector(".sp-tabs");
   const tabs = Array.from(section.querySelectorAll(".sp-tab"));
   const playBtn = document.getElementById("spPlay");
   const DUR = { panel: 10, crear: 12, masivo: 12, importar: 13, buscar: 13, perfil: 11, tema: 9 };
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   let idx = 0;
   let svg = null;
@@ -19,6 +21,8 @@
   let paused = reduced;
   let started = false;
   let rafId = 0;
+  let lastProgressPaint = 0;
+  const svgCache = new Map();
 
   const loadDemos = () =>
     new Promise((resolve, reject) => {
@@ -38,15 +42,18 @@
     playBtn.querySelector("[data-label]").textContent = label(paused ? "sp.play" : "sp.pause");
   }
 
-  function tick() {
+  function tick(now) {
     rafId = 0;
     if (!svg || !svg.getCurrentTime || reduced || !visible || hovering || paused || document.hidden) return;
     const key = tabs[idx].dataset.demo;
     const p = Math.min(1, svg.getCurrentTime() / DUR[key]);
-    tabs[idx].style.setProperty("--p", p.toFixed(4));
     if (p >= 1) {
       show(idx + 1);
       return;
+    }
+    if (now - lastProgressPaint >= 50) {
+      lastProgressPaint = now;
+      tabs[idx].style.setProperty("--p", p.toFixed(3));
     }
     rafId = requestAnimationFrame(tick);
   }
@@ -66,8 +73,21 @@
     }
   }
 
+  function getSvgNode(key) {
+    if (!svgCache.has(key)) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = window.STOCKPRO_DEMOS[key].trim();
+      svgCache.set(key, tpl.content.firstElementChild);
+    }
+    return svgCache.get(key).cloneNode(true);
+  }
+
   function show(i, fromUser = false) {
     if (!window.STOCKPRO_DEMOS) return;
+    if (fromUser && paused && !reduced) {
+      paused = false;
+      syncPlayButton();
+    }
     idx = (i + tabs.length) % tabs.length;
     const key = tabs[idx].dataset.demo;
     tabs.forEach((t, k) => {
@@ -77,8 +97,9 @@
       t.tabIndex = on ? 0 : -1;
       t.style.setProperty("--p", 0);
     });
-    stage.innerHTML = window.STOCKPRO_DEMOS[key];
-    svg = stage.querySelector("svg");
+    lastProgressPaint = 0;
+    svg = getSvgNode(key);
+    stage.replaceChildren(svg);
     if (svg && svg.setCurrentTime) {
       svg.setCurrentTime(0);
       if (reduced) {
@@ -87,8 +108,9 @@
       }
     }
     sync();
-    if (fromUser && window.innerWidth < 960) {
-      tabs[idx].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    if (fromUser && tabsContainer && window.innerWidth < 960) {
+      const targetLeft = tabs[idx].offsetLeft - (tabsContainer.clientWidth - tabs[idx].offsetWidth) / 2;
+      tabsContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
     }
   }
 
@@ -103,8 +125,18 @@
     });
   });
 
-  stage.addEventListener("mouseenter", () => { hovering = true; sync(); });
-  stage.addEventListener("mouseleave", () => { hovering = false; sync(); });
+  if (finePointer) {
+    stage.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hovering = true;
+      sync();
+    });
+    stage.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hovering = false;
+      sync();
+    });
+  }
 
   if (playBtn) {
     if (reduced) playBtn.hidden = true;
@@ -133,7 +165,7 @@
 
   new IntersectionObserver(
     (entries) => entries.forEach((e) => { visible = e.isIntersecting; sync(); }),
-    { threshold: 0.3 },
+    { threshold: 0.08 },
   ).observe(stage);
 
   document.addEventListener("visibilitychange", sync);

@@ -216,13 +216,13 @@
   background-size: 44px 44px; opacity: 0.45;
   mask-image: radial-gradient(ellipse 70% 55% at 60% 45%, #000 0%, transparent 75%);
 }
-.sp-section .container { position: relative; }
+.sp-section .container { position: relative; min-width: 0; }
 .sp-new { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--green-pale); color: var(--green); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; vertical-align: middle; }
 
-.sp-showcase { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 8px; }
+.sp-showcase { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 8px; min-width: 0; max-width: 100%; }
 
 /* Pestañas */
-.sp-tabs { display: flex; flex-direction: column; gap: 6px; }
+.sp-tabs { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: 100%; }
 .sp-tab {
   position: relative; display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center;
   width: 100%; padding: 12px 14px; border: 1px solid transparent; border-radius: 12px; background: transparent;
@@ -243,12 +243,12 @@
 .sp-tab-progress i { display: block; height: 100%; width: 100%; background: var(--steel); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
 /* Escenario */
-.sp-stage { min-width: 0; }
-.sp-window { position: relative; border-radius: 16px; padding: 10px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 30px 70px rgba(16, 35, 63, 0.16); }
+.sp-stage { min-width: 0; width: 100%; max-width: 100%; }
+.sp-window { position: relative; border-radius: 16px; padding: 10px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 30px 70px rgba(16, 35, 63, 0.16); max-width: 100%; }
 [data-theme="dark"] .sp-window { box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); }
-.sp-demo { position: relative; aspect-ratio: 640 / 400; border-radius: 14px; overflow: hidden; background: var(--bg); }
-.sp-demo .demo-svg { animation: spIn 0.35s ease; }
-@keyframes spIn { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: none; } }
+.sp-demo { position: relative; aspect-ratio: 640 / 400; width: 100%; border-radius: 14px; overflow: hidden; background: var(--bg); contain: layout paint; }
+.sp-demo .demo-svg { animation: spIn 0.22s ease; }
+@keyframes spIn { from { opacity: 0; } to { opacity: 1; } }
 .sp-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
 .sp-spinner { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--border-strong); border-right-color: transparent; animation: spSpin 0.8s linear infinite; }
 @keyframes spSpin { to { transform: rotate(360deg); } }
@@ -289,9 +289,9 @@
 
 @media (max-width: 960px) {
   .sp-showcase { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .sp-tabs { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .sp-tabs { flex-direction: row; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
   .sp-tabs::-webkit-scrollbar { display: none; }
-  .sp-tab { flex: 0 0 auto; width: auto; grid-template-columns: 30px auto; gap: 8px; padding: 8px 14px 10px 8px; border-color: var(--border); background: var(--surface); scroll-snap-align: start; }
+  .sp-tab { flex: 0 0 auto; width: auto; grid-template-columns: 30px auto; gap: 8px; padding: 8px 14px 10px 8px; border-color: var(--border); background: var(--surface); }
   .sp-tab-icon { width: 30px; height: 30px; border-radius: 8px; }
   .sp-tab small { display: none; }
   .sp-bottom { grid-template-columns: minmax(0, 1fr); }
@@ -303,6 +303,9 @@
   .sp-window { padding: 6px; border-radius: 12px; }
   .sp-hint { display: none; }
   .sp-stage-foot { justify-content: flex-end; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 960px) {
+  .m-modal, .m-toast, .m-cursor { filter: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sp-demo .demo-svg, .project-card.pf-enter { animation: none; }
