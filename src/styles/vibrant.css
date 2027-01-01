@@ -877,6 +877,26 @@ footer::before {
   .hero-chip.c2 { right: -6%; }
   .scroll-cue { display: none; }
 }
+@media (max-width: 768px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .project-card { border-radius: 16px !important; }
+  .projects-grid .project-card:nth-child(3n + 2),
+  .projects-grid .project-card:nth-child(3n) { transition-delay: 0s; }
+  .projects-grid .project-card:nth-child(2n) { transition-delay: 0.06s; }
+  .card-thumb { margin: 6px 6px 0; border-radius: 10px; aspect-ratio: 16 / 9; }
+  .card-thumb img { border-radius: 10px; }
+  .card-body { padding: 10px 10px 12px; }
+  .card-tags { flex-wrap: nowrap; overflow: hidden; gap: 4px; margin-bottom: 6px; }
+  .card-title { font-size: 0.82rem; line-height: 1.25; margin-bottom: 4px; }
+  .card-desc { font-size: 0.71rem; line-height: 1.4; margin-bottom: 8px; }
+  .card-techs { gap: 4px; margin-top: auto; }
+  .card-body > .card-link,
+  .card-body > .card-links { margin-top: 10px; }
+  .card-links { gap: 8px; }
+  .card-link { padding: 6px 11px !important; font-size: 0.7rem; gap: 5px; }
+  .card-link svg { width: 12px; height: 12px; }
+  .card-link-alt { font-size: 0.7rem; }
+}
 @media (max-width: 600px) {
   .hero-title { font-size: clamp(2.5rem, 12vw, 3.4rem) !important; }
   .hero-chip.c3, .hero-chip.c4 { display: none; }
